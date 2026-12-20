@@ -20,14 +20,19 @@
   "keywords": [],
   "packageManager": "pnpm@10.20.0",
   "dependencies": {
-    "basic-auth": "^2.0.1",
+    "basic-auth": "^3.1.0",
     "cors": "^2.8.6",
-    "dotenv": "^16.6.1",
-    "ejs": "^3.1.10",
-    "express": "^4.22.3",
-    "mongoose": "^8.24.10"
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
+  },
+  "pnpm": {
+    "overrides": {
+      "minimatch": "^11.0.8"
+    }
   }
 }

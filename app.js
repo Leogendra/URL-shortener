@@ -1,6 +1,6 @@
 const express = require('express');
 const mongoose = require('mongoose');
-const auth = require('basic-auth');
+const { parse: parseBasicAuth } = require('basic-auth');
 const shortener = require('./backend/shortener');
 const encodedUrl = require('./backend/config');
 require("dotenv").config();
@@ -101,7 +101,7 @@ app.post('/checkCode', async (req, res) => {
 
 
 const authMiddleware = (req, res, next) => {
-    const credentials = auth(req);
+    const credentials = parseBasicAuth(req.headers.authorization ?? '');
     if (credentials && (credentials.name === CREDENTIAL_NAME) && (credentials.pass === CREDENTIAL_PASS)) {
         next();
     } 
